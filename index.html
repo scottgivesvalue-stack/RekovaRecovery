@@ -1,361 +1,418 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rekova Recovery - Recovery on the Go</title>
-    <link rel="icon" type="image/png" href="rekova-logo.png">
-    <meta name="description" content="Rekova Recovery delivers premium in-room recovery kits to hotel guests. Normatec boots, red light therapy, percussion massage guns - brought directly to your room.">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekova Recovery | Sauna and cold plunge rooms, recovery kits</title>
+<link rel="canonical" href="https://www.rekovarecovery.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#120704">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.rekovarecovery.com/">
+<meta property="og:title" content="Rekova Recovery"><meta property="og:description" content="Branded sauna and cold plunge rooms for hotels, resorts and clubs, and recovery kits for hotels and gyms.">
+<meta property="og:image" content="https://www.rekovarecovery.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Rekova builds branded sauna and cold plunge rooms for hotels, resorts and clubs, and supplies recovery kits to hotels and gyms.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* --t runs 0 (cold plunge) to 1 (sauna). The page's light follows it. */
+:root{--t:1;--p:calc(var(--t)*100%);--bg:color-mix(in oklab,#1d0c07 var(--p),#04121f);--deep:color-mix(in oklab,#120704 var(--p),#020a13);--glow:color-mix(in oklab,#ff7a35 var(--p),#4d9bff);--ink:#f8f0e7;--soft:#d3c6ba;--red:#cf3123;--hair:#ffffff2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:#120704}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,.s{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(42px,6vw,84px)}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:1280px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.lead{color:var(--soft);font-size:clamp(17px,1.4vw,20px);max-width:36em;margin-top:22px}
+.sec{padding-block:clamp(80px,11vw,170px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:99px;border:1px solid transparent;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s}
+.btn:hover{background:#e23d2e}.btn.g{background:#0003;border-color:#fff8;backdrop-filter:blur(6px)}.btn.g:hover{background:#fff2;border-color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,#4d9bff,#d9c9bd 50%,#ff5a26)}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(90deg,#4d9bff,#d9c9bd 50%,#ff5a26)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15.5px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#f3dccb 45%,var(--glow));box-shadow:0 0 34px 6px var(--glow)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#f3dccb 45%,var(--glow));box-shadow:0 0 34px 6px var(--glow)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="262 202 270 295"><path fill="currentColor" d="M284 206H420C472 206 514 246 514 294C514 335 486 370 449 381L528 493L484 492L380 344H415C444 344 467 321 467 295C467 268 443 248 412 248H313Z"/><path fill="#ea392b" d="M266 396H298L332 442L298 488H266L297 442ZM324 396H356L390 442L356 488H324L355 442Z"/></symbol></svg>
 
-    <!-- NAVIGATION -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <img src="rekova-logo.png" class="nav-logo-img" alt="Rekova Recovery">
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="contact.html" class="nav-cta">Book a Kit</a></li>
-            </ul>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s}
+header.on{background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(14px)}
+header .in{display:flex;align-items:center;gap:30px;min-height:78px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:.05em;margin-right:auto}
+.logo svg{width:36px;height:39px}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-size:16px;padding:12px 0;opacity:.86}header nav a:hover{opacity:1}
+header .btn{min-height:46px;padding:0 22px;font-size:16px;white-space:nowrap}
+@media(max-width:940px){header nav{display:none}}
+</style>
+<header id="hd"><div class="in">
+<a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>REKOVA</a>
+<nav aria-label="Main"><a href="#rooms">Recovery rooms</a><a href="#kit">The kit</a><a href="#hotels">Hotels</a><a href="#gyms">Gyms</a><a href="#app">The app</a></nav>
+<a class="btn" href="#call">Book a Call</a>
+</div></header>
 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-        <div class="hero-video-wrap">
-            <iframe class="hero-video" src="https://www.youtube.com/embed/gaHAxVatXZs?autoplay=1&mute=1&loop=1&playlist=gaHAxVatXZs&controls=0&rel=0&playsinline=1&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            <div class="hero-overlay"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-eyebrow reveal-up">Premium In-Room Recovery</div>
-            <h1 class="hero-headline reveal-up delay-1">
-                <em>Your Private Recovery Suite.</em>
-            </h1>
-            <p class="hero-sub reveal-up delay-2">Professional-grade recovery equipment delivered directly to your room, including compression therapy, red light therapy, percussion massage, and curated wellness amenities designed to help you recharge, recover, and perform at your best.</p>
-            <div class="hero-actions reveal-up delay-3">
-                <a href="contact.html" class="btn-primary">Book Your Kit</a>
-                <a href="services.html" class="btn-ghost">See What's Included</a>
-            </div>
-        </div>
-        <div class="hero-scroll-hint">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
+<main>
+<style>
+.hero{position:relative;min-height:max(100svh,680px);display:flex;align-items:flex-end;overflow:hidden;background:#0b0504}
+.hero>img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,color-mix(in srgb,var(--bg) 46%,transparent) 14%,transparent 40%),linear-gradient(90deg,#000b,#0006 38%,#0000 66%),linear-gradient(180deg,#0008,#0000 18%)}
+.hero .in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:40px 70px;align-items:end;padding-block:130px clamp(34px,5vw,64px)}
+.hero h1{font-size:clamp(46px,7.4vw,112px);line-height:.93;text-shadow:0 2px 40px #0008}
+.hero p.l{font-size:clamp(17px,1.5vw,20px);max-width:32em;margin:24px 0 30px;text-shadow:0 1px 14px #000a}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.dial{text-shadow:0 1px 18px #000c}.dial .top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.dial output{font:500 clamp(64px,7vw,104px)/.85 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.dial .w{text-align:right;font-weight:600}
+.dial .ends{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:240px}.hero::after{background:linear-gradient(0deg,var(--bg) 0,color-mix(in srgb,var(--bg) 80%,transparent) 48%,transparent 84%),linear-gradient(180deg,#0008,#0000 18%)}}
+</style>
+<section class="hero" id="home" data-t=".92">
+<img src="room.jpg" alt="Recovery room with two glass-front saunas and two cold plunge tubs with the Rekova logo on their covers"><canvas id="gl" aria-hidden="true"></canvas>
+<div class="in">
+<div><h1>Private recovery, built into the places people love.</h1>
+<p class="l">Rekova creates branded sauna and cold plunge rooms for hotels, resorts and clubs, and supplies recovery kits to hotels and gyms.</p>
+<div class="acts"><a class="btn" href="#call">Book a Call</a><a class="btn g" href="#ways">See how it works</a></div></div>
+<div class="dial"><div class="top"><output id="deg" for="temp">165°</output><span class="w" id="word">Infrared sauna</span></div>
+<input type="range" id="temp" min="50" max="175" value="165" aria-label="Room temperature in degrees Fahrenheit">
+<div class="ends"><span>Cold plunge</span><span>Slide to change the room</span><span>Sauna</span></div></div>
+</div></section>
 
-    <!-- TICKER -->
-    <div class="ticker-wrap">
-        <div class="ticker-track">
-            <span>RECOVER</span><span class="sep">✦</span>
-            <span>RECHARGE</span><span class="sep">✦</span>
-            <span>REPEAT</span><span class="sep">✦</span>
-            <span>RECOVERY ON THE GO</span><span class="sep">✦</span>
-            <span>NORMATEC BOOTS</span><span class="sep">✦</span>
-            <span>RED LIGHT THERAPY</span><span class="sep">✦</span>
-            <span>PERCUSSION MASSAGE</span><span class="sep">✦</span>
-            <span>THERMBACK LED</span><span class="sep">✦</span>
-            <span>LED FACE THERAPY</span><span class="sep">✦</span>
-            <span>DEPUFFING WAND</span><span class="sep">✦</span>
-            <span>DELIVERED TO YOUR ROOM</span><span class="sep">✦</span>
-            <span>RECOVER</span><span class="sep">✦</span>
-            <span>RECHARGE</span><span class="sep">✦</span>
-            <span>REPEAT</span><span class="sep">✦</span>
-            <span>RECOVERY ON THE GO</span><span class="sep">✦</span>
-            <span>NORMATEC BOOTS</span><span class="sep">✦</span>
-            <span>RED LIGHT THERAPY</span><span class="sep">✦</span>
-            <span>PERCUSSION MASSAGE</span><span class="sep">✦</span>
-            <span>THERMBACK LED</span><span class="sep">✦</span>
-            <span>LED FACE THERAPY</span><span class="sep">✦</span>
-            <span>DEPUFFING WAND</span><span class="sep">✦</span>
-            <span>DELIVERED TO YOUR ROOM</span><span class="sep">✦</span>
-        </div>
-    </div>
+<style>
+#ways .in>h2{max-width:11em}
+.doors{display:flex;gap:10px;margin-top:clamp(40px,5vw,70px);height:clamp(600px,72vh,700px)}
+.door{position:relative;flex:1;overflow:hidden;border-radius:200px 200px 6px 6px;transition:flex .8s cubic-bezier(.2,.8,.2,1);text-decoration:none;background:#0a0403;isolation:isolate}
+.door.o{flex:2.1}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .8s;opacity:.62}.door.o img{opacity:1}
+.door.k{background:radial-gradient(circle at 50% 26%,#ff9a52,#c2401b 34%,#3a1108 72%)}
+.door.k>img{object-fit:contain;inset:4% 14% auto;width:72%;height:33%;opacity:1}
+.eq{display:grid;gap:8px;margin-top:16px}.eq li{display:flex;align-items:center;gap:12px;font-weight:500;line-height:1.2}.door .eq img,.pc img{position:static;z-index:auto;flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;opacity:1;box-shadow:0 0 0 1px #fff5}
+.door.k div{padding-top:0}.door.k .s{font-size:clamp(28px,2.7vw,40px)}
+.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b0403 6%,#0b0403cc 34%,#0000 66%)}
+.door div{position:absolute;inset:auto 0 0;padding:clamp(20px,2.4vw,34px)}
+.door .s{font-size:clamp(30px,3.2vw,46px)}
+.door p{margin-top:10px;color:#e9ddd2;max-width:27em}.door b{display:block;margin-top:14px;font-weight:600}
+@media(max-width:760px){.doors{flex-direction:column;height:auto}.door,.door.o{flex:none;height:440px}.door.k{height:580px}.door img{opacity:1}}
+</style>
+<section class="sec" id="ways" data-t=".8"><div class="in">
+<h2>Three ways to welcome recovery in.</h2>
+<div class="doors">
+<a class="door o" href="#rooms"><img src="room.jpg" alt="" style="object-position:70% 60%"><div><h3 class="s">Recovery rooms</h3><p>A contrast therapy room with your branding, for hotels, resorts, country clubs and private clubs.</p><b>Setup fee and profit share, or buy the equipment</b></div></a>
+<a class="door" href="#hotels"><img src="boots.jpg" alt="" style="object-position:57% 50%"><div><h3 class="s">Hotel kits</h3><p>Recovery in the guest’s own room, with no space to give up.</p><b>$299 a month per kit</b></div></a>
+<a class="door k" href="#gyms"><img src="bag.webp" alt=""><div><h3 class="s">Gym take-home kits</h3><ul class="eq"><li><img src="t-boots.jpg" alt="">Normatec compression boots</li><li><img src="t-gun.jpg" alt="">Massage gun</li><li><img src="t-wrap.jpg" alt="">ThermBack</li></ul><b>Booked through our system, or plugged into your gym’s</b></div></a>
+</div></div></section>
 
-    <!-- THE MODEL -->
-    <section class="model-section" id="model">
-        <div class="container">
-            <div class="model-grid">
-                <div class="model-text reveal-left">
-                    <span class="label-tag">How It Works</span>
-                    <h2 class="section-heading">Recovery Delivered<br><em>Straight to Your Door</em></h2>
-                    <p>Rekova packages everything into one premium Recovery Kit and delivers it directly to your hotel room - just like room service.</p>
-                    <p>Inside, you'll find professional-grade recovery technology including compression therapy, red light therapy, percussion recovery tools, and our Therabody partnership collection — the ThermBack LED, TheraFace Mask Glo, and Depuffing Wand — all curated to help you recharge completely during your stay.</p>
-                    <p>Once you're finished, simply leave the kit in your room and our team will handle the rest.</p>
-                    <p>Every piece of equipment is thoroughly cleaned and sanitized before and after every guest use - so you can focus entirely on recovery, relaxation, and performance.</p>
-                    <a href="about.html" class="btn-text-link">Our Story <span class="arrow">→</span></a>
-                </div>
-                <div class="model-visual reveal-right">
-                    <div class="kit-open-photo">
-                        <img src="wyshmere-4.jpg" alt="Rekova Recovery Kit open at Wyshmere Beach Club poolside">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.name{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 70px;align-items:end}
+.sign-in label{display:block;font-weight:600;margin-bottom:4px}
+.sign-in input{width:100%;background:none;border:0;border-bottom:2px solid var(--glow);padding:8px 0 12px;font:500 clamp(30px,3.6vw,48px)/1.1 "Cormorant Garamond",Georgia,serif;border-radius:0;outline-offset:8px}
+.sign-in input:focus{outline:0;border-color:#fff}.sign-in input::placeholder{color:#ffffff80}
+.sw{display:flex;gap:6px;margin-top:18px;align-items:center;flex-wrap:wrap}.sw span{margin-right:8px;color:var(--soft)}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:7px;background:none;cursor:pointer}.sw button i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}.sw [aria-pressed=true]{border-color:#fff}
+.wall{position:relative;margin-top:clamp(36px,5vw,64px);overflow:hidden;aspect-ratio:1320/960;background:#0a0403;max-height:none}
+.wall img{position:absolute;left:0;top:-7%;width:100%}
+.wall .sg{position:absolute;left:0;top:0;width:900px;height:110px;transform-origin:0 0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:600 96px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;color:#fff;text-shadow:0 0 6px var(--c),0 0 22px var(--c),0 0 60px var(--c)}
+.wall .wash{position:absolute;inset:0;background:radial-gradient(ellipse 46% 26% at 67% 26%,color-mix(in srgb,var(--c) 34%,transparent),transparent);mix-blend-mode:screen;pointer-events:none}
+.deals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,6vw,96px);margin-top:clamp(60px,8vw,110px)}
+.deals>div{display:flex;flex-direction:column}
+.deals .s{font-size:clamp(34px,3.8vw,54px)}
+.deals p{color:var(--soft);margin:18px 0 26px;font-size:18px}
+.deals li{padding:15px 0;border-top:1px solid var(--hair)}
+.deals .btn{align-self:flex-start;margin-top:26px}
+.note{margin-top:60px;color:var(--soft);max-width:60em}
+@media(max-width:760px){.name,.deals{grid-template-columns:minmax(0,1fr)}.deals{gap:64px}.wall{margin-inline:-18px;aspect-ratio:1/1}.wall img{width:125%;max-width:none;left:-20%;top:-7%}}
+</style>
+<section class="sec" id="rooms" data-t="1"><div class="in">
+<div class="name"><h2>Go on, put your name on it.</h2>
+<div class="sign-in"><label for="pname">Your property’s name</label><input id="pname" maxlength="24" placeholder="Type it here" autocomplete="off">
+<div class="sw" id="sw" role="group" aria-label="Sign light"><span>Sign light</span></div></div></div>
+<div class="wall" id="wall"><img src="room.jpg" alt="Recovery room with your property’s name lit on the wall above the saunas"><div class="wash"></div><div class="sg" id="sg">Your name here</div></div>
+<div class="deals">
+<div><h3 class="s">We set it up and share the profit</h3><p>A complete room for far less than buying the equipment yourself.</p>
+<ul><li>One setup fee, quoted for your property</li><li>Sauna and cold plunge supplied by Rekova</li><li>Room branding included</li><li>Private sessions booked in the Rekova app</li><li>We split the profit on every booked session</li></ul><a class="btn" href="#call" data-i="A recovery room with profit share">Book a Call</a></div>
+<div><h3 class="s">You buy the equipment and own it</h3><p>Just want the sauna and cold plunge? Buy them directly from us at wholesale.</p>
+<ul><li>One purchase, with no profit share</li><li>Choose a sauna, a cold plunge or both</li><li>Offer it free or charge what you like</li><li>Keep everything the room earns</li></ul><a class="btn g" href="#call" data-i="Buying equipment at wholesale">Book a Call</a></div>
+</div>
+<p class="note">You provide a room with power and water, and staff to reset it between sessions. The setup fee depends on the space, the equipment and the work needed to get the room ready.</p>
+</div></section>
 
-    <!-- KIT SHOWCASE -->
-    <section class="kit-section" id="kit">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="label-tag">What's in the Kit</span>
-                <h2 class="section-heading">Two Packages.<br><em>One Goal: Recovery.</em></h2>
-                <p class="section-sub">Choose the Standard Recovery Kit or upgrade to the Full Recovery Suite - which adds a Cold Plunge for the ultimate in-room recovery experience.</p>
-            </div>
-            <div class="kit-grid">
-                <div class="kit-card reveal-up delay-1">
-                    <div class="kit-card-media">
-                        <img src="normatec-kit.jpg" alt="Normatec Compression Boots in hotel room">
-                        <div class="kit-number">01</div>
-                    </div>
-                    <div class="kit-card-body">
-                        <h3>Normatec Compression Boots</h3>
-                        <p>The same boots used by Olympic athletes and professional sports teams. Pneumatic compression systematically flushes metabolic waste, reduces soreness, and gets you back to 100% faster than anything else on the market.</p>
-                        <ul class="kit-benefits">
-                            <li>Reduces post-race inflammation</li>
-                            <li>Flushes lactic acid buildup</li>
-                            <li>Trusted by NFL, NBA & marathon elites</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kit-card reveal-up delay-2">
-                    <div class="kit-card-media">
-                        <img src="https://www.therabody.com/cdn/shop/files/Mask-Glo-PDP-New-Hero-1.webp?v=1761354804" alt="TheraFace Mask Glo LED therapy">
-                        <div class="kit-number">02</div>
-                    </div>
-                    <div class="kit-card-body">
-                        <h3>TheraFace Mask Glo</h3>
-                        <p>504 medical-grade LEDs targeting fine lines, skin tone, and deep cellular renewal. 4–12 minutes before bed is all it takes. Backed by the largest clinical study of any LED mask on the market.</p>
-                        <ul class="kit-benefits">
-                            <li>Red, blue & infrared LED modes</li>
-                            <li>80% improvement in fine lines</li>
-                            <li>Cordless, hotel-friendly design</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kit-card reveal-up delay-3">
-                    <div class="kit-card-media">
-                        <img src="percussion-kit.jpg" alt="Hyperice Percussion Gun in hotel room">
-                        <div class="kit-number">03</div>
-                    </div>
-                    <div class="kit-card-body">
-                        <h3>Hyperice Percussion Gun</h3>
-                        <p>The Hyperice Hypervolt delivers powerful percussive therapy exactly where you need it. Use it before bed to release tight muscles, or first thing in the morning to activate before your next event.</p>
-                        <ul class="kit-benefits">
-                            <li>Multiple heads for targeted relief</li>
-                            <li>Whisper-quiet, hotel-friendly design</li>
-                            <li>Pre-activation & post-recovery use</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kit-card reveal-up delay-4">
-                    <div class="kit-card-media">
-                        <img src="depuffing-wand-kit.jpg" alt="TheraFace Depuffing Wand facial recovery">
-                        <div class="kit-number">04</div>
-                    </div>
-                    <div class="kit-card-body">
-                        <h3>TheraFace Depuffing Wand</h3>
-                        <p>Cold and heat therapy in one compact wand. Glides under the eyes to instantly reduce puffiness, dark circles, and travel fatigue. No freezer required — just charge, glide, and look refreshed.</p>
-                        <ul class="kit-benefits">
-                            <li>89% reported results after one use</li>
-                            <li>Cold + heat contrast therapy</li>
-                            <li>USB-C charging, travel-ready</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kit-card reveal-up delay-5">
-                    <div class="kit-card-media">
-                        <img src="https://www.therabody.eu/cdn/shop/files/ThermBack-LED-Hero-3.webp?v=1760130926&width=800" alt="Therabody ThermBack LED lower back relief device">
-                        <div class="kit-number">05</div>
-                    </div>
-                    <div class="kit-card-body">
-                        <h3>Therabody ThermBack LED</h3>
-                        <p>Four advanced therapies in one back wrap — near-infrared LED, far-infrared, heat, and vibration. Fast-acting lower back relief that boosts circulation, reduces stiffness, and helps you move better the next day.</p>
-                        <ul class="kit-benefits">
-                            <li>4 therapies in one wearable wrap</li>
-                            <li>180 min battery, app-integrated</li>
-                            <li>Adjustable fit, hotel-friendly design</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kit-card reveal-up delay-6">
-                    <div class="kit-card-media">
-                        <img src="redlight-kit.jpg" alt="Clearlight Red Light Tower full-body therapy">
-                        <div class="kit-number">06</div>
-                    </div>
-                    <div class="kit-card-body">
-                        <p style="font-size:0.7rem; font-weight:700; color:var(--red); margin-bottom:0.4rem; letter-spacing:0.06em; text-transform:uppercase;">In partnership with Clearlight Saunas</p>
-                        <h3>Clearlight Red Light Towers</h3>
-                        <p>The Clearlight True Wave™ Red Light Tower delivers 660nm and 850nm wavelengths across your entire body simultaneously — reducing inflammation, speeding cellular repair, and improving sleep quality in just 10–20 minutes.</p>
-                        <ul class="kit-benefits">
-                            <li>True Wave™ 660nm + 850nm LEDs</li>
-                            <li>Full-body freestanding tower coverage</li>
-                            <li>Reduces inflammation at cellular level</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kit-card kit-card-upgrade reveal-up delay-5">
-                    <div class="kit-card-media">
-                        <img src="coldplunge-kit.jpg" alt="Cold Plunge - Full Recovery Suite">
-                        <div class="kit-number">07</div>
-                    </div>
-                    <div class="kit-card-body">
-                        <span class="upgrade-badge">Full Recovery Suite Upgrade</span>
-                        <h3>Cold Plunge</h3>
-                        <p>Take your recovery to the next level with the Full Recovery Suite - our ultimate upgrade package. Cold water immersion triggers a powerful physiological response: reducing inflammation, flushing out metabolic waste, boosting circulation, and releasing endorphins that leave you feeling sharp and energized.</p>
-                        <ul class="kit-benefits">
-                            <li>Reduces muscle inflammation & soreness</li>
-                            <li>Boosts circulation & lymphatic drainage</li>
-                            <li>Improves mental clarity & mood</li>
-                            <li>Includes everything in the Standard Kit</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#kit{height:430vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;overflow:hidden}
+.pin .in{width:100%;max-width:none;padding-left:max(clamp(18px,4vw,48px),calc((100vw - 1280px)/2 + 48px));display:grid}
+.st{grid-area:1/1;align-self:center;opacity:0;transform:translateY(26px);transition:opacity .5s,transform .7s;pointer-events:none}.st.o{opacity:1;transform:none;pointer-events:auto}
+.sun{position:relative;width:min(82vh,46vw);aspect-ratio:1;margin:auto}
+.sun .d{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#ffc78e,#f2703a 45%,#b8321a);box-shadow:0 0 140px 20px color-mix(in srgb,var(--glow) 55%,transparent)}
+.sun .d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity .8s,transform 1.4s}
+.sun .d img.o{opacity:1;transform:none}
+.sun .bag{position:absolute;left:-1%;width:102%;top:10%;transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .6s;filter:drop-shadow(0 40px 40px #0009)}
+.sun.open .bag{transform:translateY(46%) scale(.42);}
+.dots{display:flex;gap:10px;margin-top:34px}.dots i{width:34px;height:3px;border-radius:3px;background:#fff4;transition:background .4s}.dots i.o{background:var(--glow)}
+@media(max-width:760px){.pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:34px;padding-top:70px}.sun{order:-1;width:min(74vw,42vh)}.st{align-self:start}.pin .in{padding-right:18px}}
+</style>
+<section id="kit" data-t=".7"><div class="pin">
+<div class="in">
+<div class="st o"><h2>One bag, a whole evening of recovery.</h2><p class="lead">Three professional pieces and a guide on your phone. Keep scrolling to unpack it.</p><div class="dots"><i class="o"></i><i></i><i></i><i></i></div></div>
+<div class="st"><h2>Normatec compression boots</h2><p class="lead">Lie back and zip in. Air pressure squeezes and releases along each leg while you do nothing at all.</p><div class="dots"><i></i><i class="o"></i><i></i><i></i></div></div>
+<div class="st"><h2>Massage gun</h2><p class="lead">Percussion for shoulders, back, quads and calves. The app shows where to hold it and for how long.</p><div class="dots"><i></i><i></i><i class="o"></i><i></i></div></div>
+<div class="st"><h2>ThermBack</h2><p class="lead">A wearable wrap with heat, light and vibration, made for the back that sat through the flight.</p><div class="dots"><i></i><i></i><i></i><i class="o"></i></div></div>
+</div>
+<div class="sun" id="sun"><div class="d"><img src="boots.jpg" alt="Guest resting on a hotel bed wearing Normatec compression boots" style="object-position:42% 50%"><img src="gun.jpg" alt="Person using a massage gun on their arm" style="object-position:60% 50%"><img src="wrap.jpg" alt="ThermBack back wrap" style="object-position:50% 50%"></div><img class="bag" src="bag.webp" alt="Black leather Rekova Recovery Kit bag"></div>
+</div></section>
 
-    <!-- VIDEO GALLERY -->
+<style>
+#hotels .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:50px clamp(36px,6vw,90px);align-items:center}
+.sum{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:36px 0 30px}
+.sum output{font:500 clamp(72px,9vw,128px)/.8 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.sum span{color:var(--soft);padding-bottom:4px}
+.stp{display:flex;align-items:center;gap:6px;margin-bottom:30px}.stp button{width:50px;height:50px;border-radius:50%;border:1px solid #fff8;background:none;font-size:24px;line-height:1;cursor:pointer}.stp button:hover{background:#fff2}.stp b{min-width:92px;text-align:center}
+#hotels li{padding:13px 0;border-top:1px solid var(--hair)}#hotels .btn{margin-top:28px}
+.bld{position:relative;padding:0 7%;background:linear-gradient(180deg,#0e2444,#4b4a72 55%,#c9745a 92%);overflow:hidden;padding-top:15%}
+.bld .roof{text-align:center;font:600 clamp(20px,2.9vw,38px)/1.1 "Cormorant Garamond",Georgia,serif;color:#fff3e2;text-shadow:0 0 18px #ffb067;padding-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bld .f{background:linear-gradient(90deg,#1b1313,#2a1d1b 50%,#171010);padding:5% 5% 0;border-top:8px solid #3a2925}
+.bld .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.3vw,18px) clamp(6px,1.1vw,16px)}
+.bld .g button{aspect-ratio:3/4.1;border:0;padding:0;border-radius:40px 40px 0 0;background:linear-gradient(180deg,#26344d,#141a29);cursor:pointer;transition:background .5s,box-shadow .5s;position:relative;box-shadow:inset 0 0 0 1px #0006}
+.bld .g button:hover{background:linear-gradient(180deg,#4a4b5c,#3b2d2c)}
+.bld .g .l{background:radial-gradient(circle at 50% 62%,#fff0cf,#ffb25c 45%,#d9682d);box-shadow:0 0 26px #ff9a4a99}
+.bld .g .l::after{content:"";position:absolute;left:50%;bottom:0;width:7%;height:38%;background:#6b2f16;box-shadow:0 0 0 0}.bld .g .l::before{content:"";position:absolute;left:32%;right:32%;bottom:36%;height:17%;background:#8a3f1c;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.bld .dr{margin:6% auto 0;width:24%;height:clamp(52px,7vw,92px);background:radial-gradient(circle at 50% 80%,#ffe9bd,#ee8f42 70%);border-radius:80px 80px 0 0;box-shadow:0 0 50px #ff9a4a88}
+.hint{margin-top:12px;color:var(--soft);font-size:15px}
+@media(max-width:820px){#hotels .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="hotels" data-t=".55"><div class="in">
+<div><h2>Leave a light on for tired guests.</h2><p class="lead">Keep recovery kits on site and offer them to any room. Tap the windows to see what it costs.</p>
+<div class="sum"><output id="tot" aria-live="polite">$1,495</output><span>a month<br>at $299 per kit</span></div>
+<div class="stp"><button type="button" id="less" aria-label="One kit fewer">−</button><b id="kn">5 kits</b><button type="button" id="more" aria-label="One more kit">+</button></div>
+<ul><li>One flat monthly price for each kit</li><li>Normatec boots, massage gun and ThermBack in a branded bag</li><li>App guides for every guest who borrows one</li><li>Insurance and liability carried by Rekova</li><li>A direct contact for fast replacements</li></ul>
+<a class="btn" href="#call" data-i="Recovery kits for my hotel">Book a Call</a></div>
+<div><div class="bld"><div class="roof" id="roof">Your hotel</div><div class="f"><div class="g" id="win"></div><div class="dr"></div></div></div><p class="hint">Each lit window is one kit.</p></div>
+</div></section>
 
-    <!-- WHO IT'S FOR -->
-    <section class="for-section" id="who">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="label-tag">Built For</span>
-                <h2 class="section-heading">Who Rekova<br><em>Was Made For</em></h2>
-            </div>
-            <div class="for-grid">
-                <div class="for-card reveal-up delay-1">
-                    <div class="for-icon">🏃</div>
-                    <h3>Endurance Athletes</h3>
-                    <p>Marathon runners, triathletes, cyclists. Race weekend recovery starts in your room - not hours away at a facility.</p>
-                </div>
-                <div class="for-card reveal-up delay-2">
-                    <div class="for-icon">🏆</div>
-                    <h3>Elite & Pro Athletes</h3>
-                    <p>Team travel, tournament weekends, away games. Keep your recovery protocol intact wherever competition takes you.</p>
-                </div>
-                <div class="for-card reveal-up delay-3">
-                    <div class="for-icon">💼</div>
-                    <h3>High-Performing Executives</h3>
-                    <p>Road warriors who can't afford to feel depleted. Arrive sharp. Leave recovered.</p>
-                </div>
-                <div class="for-card reveal-up delay-4">
-                    <div class="for-icon">🌍</div>
-                    <h3>Wellness Travelers</h3>
-                    <p>Guests who prioritize mind and body. A luxury experience beyond the standard hotel gym.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#gyms .hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 70px;align-items:end}#gyms .hd .lead{margin:0 0 8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(30px,5vw,80px);margin-top:clamp(40px,5vw,70px)}.two>div{border-top:1px solid var(--hair);padding-top:22px}.two .s{font-size:clamp(28px,3vw,42px)}.two p{color:var(--soft);margin-top:12px;max-width:34em}
+.led{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px clamp(30px,5vw,80px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.moon{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
+.moon::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle at 40% 34%,#eaf3ff,#8db9ee 48%,#2c62ae);box-shadow:0 0 120px #4d9bff66}
+.moon img{position:absolute;left:4%;width:92%;top:17%;filter:drop-shadow(0 30px 30px #0008)}
+.pc{padding:16px 0;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.pc b{font-size:19px;font-weight:600;display:flex;align-items:center;gap:14px}
+.seg{display:flex;border:1px solid #fff5;border-radius:99px;padding:3px}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:9px 15px;border-radius:99px;font-size:15px;font-weight:500}.seg :checked+span{background:#f8f0e7;color:#1a1210}.seg :focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.ngt{padding:18px 0 4px;border-top:1px solid var(--hair)}.ngt div{display:flex;justify-content:space-between}
+.res{margin-top:16px;padding:22px 24px;background:#ffffff14;border-left:0;border-radius:6px}.res .s{font-size:34px;line-height:1.1}.res p:last-child{color:var(--soft);margin-top:8px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:clamp(56px,7vw,96px);counter-reset:n}
+.path li{counter-increment:n}.path li::before{content:counter(n);font:500 54px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--glow);display:block;margin-bottom:10px}.path p{color:var(--soft);margin-top:6px}
+#gyms .btn{margin-top:50px}
+@media(max-width:820px){#gyms .hd,.led,.two{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.moon{max-width:340px}}@media(max-width:440px){.path{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="gyms" data-t=".12"><div class="in">
+<div class="hd"><h2>Out at six, back by morning.</h2><p class="lead">Gym members take a kit home for the night. Every bag and every piece is tracked, so nothing goes quietly missing.</p></div>
+<div class="two"><div><h3 class="s">Use our booking system</h3><p>Members reserve and pay in the Rekova app. There’s nothing for your gym to build, and Rekova carries the insurance and liability on every kit.</p></div><div><h3 class="s">Or plug into yours</h3><p>Already have a member app or booking system? We connect kit rentals to it, so members book where they always do.</p></div></div>
+<div class="led"><div class="moon"><img src="bag.webp" alt="Rekova Recovery Kit bag"></div>
+<form id="led" onsubmit="return false"><h3 style="margin-bottom:14px">Try a return</h3><div id="pcs"></div>
+<div class="ngt"><div><label for="nights">Nights overdue or waiting on repair</label><b id="nv">2</b></div><input type="range" id="nights" min="1" max="7" value="2"></div>
+<div class="res" aria-live="polite"><p class="s" id="rs"></p><p id="rd"></p></div></form></div>
+<ol class="path"><li><h3>Reserve</h3><p>The member books in the Rekova app or your gym’s system, puts a card on file and agrees to the rates.</p></li><li><h3>Pick up</h3><p>The bag leaves your gym with each piece logged to that member.</p></li><li><h3>Recover</h3><p>Guides in the app show how to use each piece and when to stop.</p></li><li><h3>Return</h3><p>Every piece is checked in. Damaged or missing ones are charged nightly.</p></li></ol>
+<a class="btn" href="#call" data-i="Take-home kits for my gym">Book a Call</a>
+</div></section>
 
-    <!-- HOTEL PARTNERS -->
-    <section class="partners-section" id="partners">
-        <div class="container">
-            <div class="partners-grid">
-                <div class="partners-text reveal-left">
-                    <span class="label-tag">Hotel Partnerships</span>
-                    <h2 class="section-heading">Elevate Your<br><em>Guest Experience</em></h2>
-                    <p>Add a recovery amenity that sets your property apart. Rekova handles everything - equipment, delivery, setup, sanitation, and pickup. Your staff does nothing extra. Your guests get an experience they'll remember and review.</p>
-                    <div class="partners-stats">
-                        <div class="stat">
-                            <div class="stat-num">Premium</div>
-                            <div class="stat-label">Revenue Add-On</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-num">Turnkey</div>
-                            <div class="stat-label">Setup & Operations</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-num">Elite</div>
-                            <div class="stat-label">Guest Targeting</div>
-                        </div>
-                    </div>
-                    <a href="contact.html" class="btn-primary">Become a Partner</a>
-                </div>
-                <div class="partners-visual reveal-right">
-                    <div class="partners-card-stack">
-                        <div class="pcard pcard-1">
-                            <img src="https://images.squarespace-cdn.com/content/v1/690ba2da541e42210e3cf8c2/78cd6b50-d72e-4d36-a846-2b909293ada0/Rekova+Image+1.png?format=1000w" alt="Rekova in Hotel Room">
-                        </div>
-                        <div class="pcard pcard-2">
-                            <img src="https://images.squarespace-cdn.com/content/v1/690ba2da541e42210e3cf8c2/9a4e923a-598b-4b98-8508-06c8257b4411/Rekova+Image+2.png?format=1000w" alt="Rekova Recovery Kit">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+#app .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:50px clamp(36px,6vw,90px);align-items:center}
+.ask{display:grid;gap:0;margin-top:40px}
+.ask button{text-align:left;background:none;border:0;border-top:1px solid var(--hair);padding:16px 0;font:500 clamp(28px,3.1vw,42px)/1.1 "Cormorant Garamond",Georgia,serif;cursor:pointer;opacity:.62;transition:opacity .3s,padding .4s}.ask button:hover{opacity:1}.ask [aria-pressed=true]{opacity:1;padding-left:26px;background:radial-gradient(circle at 8px 50%,var(--glow) 0 5px,transparent 6px)}
+.ph{width:min(350px,100%);margin:auto;border-radius:52px;padding:11px;background:linear-gradient(160deg,#4a4442,#141010 30%,#2b2523);box-shadow:0 40px 120px color-mix(in srgb,var(--glow) 36%,transparent)}
+.sc{border-radius:42px;background:linear-gradient(180deg,var(--bg),#060405);padding:30px 24px 24px;height:650px;display:flex;flex-direction:column}
+.sc .s{font-size:34px;line-height:1.05;margin-top:4px}
+.ring{position:relative;width:208px;height:208px;margin:20px auto 16px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:5;stroke:#fff2}.ring circle+circle{stroke:var(--glow);stroke-linecap:round}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:15px}.ring b{font:500 58px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.sc li{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--hair);font-size:16px;opacity:.6}.sc li.o{opacity:1;font-weight:600}
+.sc .ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.sc .btn{min-height:48px;padding:0 10px;font-size:16px}
+.later{margin-top:34px;color:var(--soft)}
+@media(max-width:820px){#app .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="app" data-t=".3"><div class="in">
+<div><h2>What kind of day was it?</h2><p class="lead">The app asks, then builds a session around the answer. It shows how to use each piece and keeps the time.</p>
+<div class="ask" id="ask"></div><p class="later">Later on, guests and members will also be able to talk to a physical therapist in the app.</p></div>
+<div><div class="ph"><div class="sc"><span id="pf" style="font-size:15px;color:var(--soft)"></span><p class="s" id="pt" aria-live="polite"></p>
+<div class="ring"><svg viewBox="0 0 208 208" aria-hidden="true"><circle cx="104" cy="104" r="98"/><circle id="arc" cx="104" cy="104" r="98" pathLength="100" stroke-dasharray="100"/></svg><div><b id="clk"></b><span>minutes left</span></div></div>
+<ul id="pl"></ul><div class="ctl"><button type="button" class="btn" id="play">Start</button><button type="button" class="btn g" id="nx">Next step</button></div></div></div><p class="hint" style="text-align:center">Preview with sample session times</p></div>
+</div></section>
 
-    <!-- CTA BANNER -->
-    <section class="cta-banner">
-        <div class="cta-banner-bg">
-            <video autoplay muted loop playsinline>
-                <source src="https://www.dropbox.com/scl/fo/zeqm6h3nbw68mydltno86/AMHrOJwjPUQqAT8BD1z-XbQ/C6688.mp4?rlkey=o3unb8i4445abhto17nf75iji&raw=1" type="video/mp4">
-            </video>
-            <div class="cta-banner-overlay"></div>
-        </div>
-        <div class="cta-banner-content reveal-up">
-            <span class="label-tag label-light">Ready to Recover</span>
-            <h2>Your Next Stay.<br><em>Starts Here.</em></h2>
-            <p>Book your Rekova Recovery Kit at a participating hotel, or partner with us to bring this experience to your property.</p>
-            <div class="cta-banner-actions">
-                <a href="contact.html" class="btn-primary">Book a Kit</a>
-                <a href="contact.html" class="btn-ghost">Partner With Us</a>
-            </div>
-        </div>
-    </section>
+<style>
+#care h2{max-width:12em}
+.cov{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:40px clamp(28px,4.5vw,72px);margin-top:clamp(44px,6vw,80px)}
+.cov li{border-top:1px solid var(--glow);padding-top:24px}
+.cov .s{font-size:clamp(30px,3.1vw,44px);line-height:1.04}.cov p{color:var(--soft);margin-top:14px;max-width:32em}
+@media(max-width:820px){.cov{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="care" data-t=".75"><div class="in">
+<h2>You host. We look after the equipment.</h2>
+<ul class="cov">
+<li><h3 class="s">Insurance and liability are on us</h3><p>Rekova carries the insurance and liability for all of our rental equipment, so your property is protected when guests and members use it.</p></li>
+<li><h3 class="s">Approved by the board of health</h3><p>You’re offering recovery that has been through health approval, and we’ll share the paperwork on request.</p></li>
+<li><h3 class="s">A direct contact for replacements</h3><p>If something is damaged, or you need more equipment, you call one person at Rekova and we replace it as soon as possible.</p></li>
+</ul></div></section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <img src="rekova-logo.png" class="footer-logo-img" alt="Rekova Recovery">
-                    </div>
-                    <p class="footer-tagline">Recovery on the Go.<br>Delivered to your door.</p>
-                    <a href="https://www.instagram.com/rekovarecovery" target="_blank" rel="noopener" class="footer-ig">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
-                        @rekovarecovery
-                    </a>
-                </div>
-                <div class="footer-nav">
-                    <h4>Navigate</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><a href="mailto:rekovarecovery@gmail.com">rekovarecovery@gmail.com</a></li>
-                        <li>St. Petersburg, Florida</li>
-                        <li>Serving Hotels Nationwide</li>
-                        <li><a href="https://www.rekovarecovery.com" target="_blank">rekovarecovery.com</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Rekova Recovery. All rights reserved.</p>
-                <p><a href="#">Privacy Policy</a></p>
-            </div>
-        </div>
-    </footer>
+<style>
+#call{position:relative;background:linear-gradient(180deg,transparent,#ff7a3522 60%,#ff7a3540)}
+#call .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px clamp(36px,6vw,96px)}
+#mine{margin-top:34px;display:grid;gap:10px}#mine li{padding-top:10px;border-top:1px solid var(--hair)}#mine:empty{display:none}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}.w{grid-column:1/-1}
+.frm fieldset{border:0;margin:0;padding:0}.frm legend,.frm .lb{font-weight:600;padding:0;margin-bottom:12px;display:block}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.op{position:relative}.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.op span{display:block;text-align:center;padding:13px 4px;border:1px solid #fff6;border-radius:10px;font-size:16px;line-height:1.25;transition:background .2s}.op b{display:block;font:500 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.op :checked+span{background:#f8f0e7;color:#1a1210;border-color:#f8f0e7}.op :focus-visible+span{outline:2px solid #fff;outline-offset:3px}.op input:hover+span{border-color:#fff}
+.frm .f input,.frm .f select,.frm .f textarea{width:100%;min-height:50px;background:none;border:0;border-bottom:1px solid #fff9;border-radius:0;padding:8px 0;font-size:18px}.frm .f .lb{margin:0}.frm option{background:#1d0c07}
+#done{padding:24px;background:#f8f0e7;color:#1a1210;border-radius:10px;display:grid;gap:14px}#done[hidden]{display:none}#done pre{margin:0;font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}#done .btn{justify-self:start}
+footer{background:#ff7a3540}footer .in{padding-block:40px 48px;display:grid;gap:22px;border-top:1px solid var(--hair);font-size:15px}
+footer .r{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer .r a:not(.logo){text-decoration:none;padding:10px 0}footer p{color:#eadccf;max-width:62em}
+@media(max-width:820px){#call .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.frm{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="sec" id="call" data-t=".95"><div class="in">
+<div><h2>Come in. Let’s talk about your place.</h2><p class="lead">Pick a time that suits you. We’ll talk through your space, what fits and what it costs.</p><ul id="mine" aria-label="What you’ve chosen"></ul>
+<p class="lead"><a href="mailto:rekovarecovery@gmail.com">rekovarecovery@gmail.com</a><br><a href="https://instagram.com/rekovarecovery">@rekovarecovery</a></p></div>
+<form class="frm" id="form">
+<fieldset class="w"><legend>Day</legend><div class="days" id="days"></div></fieldset>
+<fieldset class="w"><legend>Time, Eastern</legend><div class="tm" id="tm"></div></fieldset>
+<label class="f"><span class="lb">Your name</span><input id="who" required autocomplete="name"></label>
+<label class="f"><span class="lb">Email</span><input id="email" type="email" required autocomplete="email"></label>
+<label class="f"><span class="lb">Phone</span><input id="phone" type="tel" required autocomplete="tel"></label>
+<label class="f"><span class="lb">Property or gym</span><input id="place" required autocomplete="organization"></label>
+<label class="f w"><span class="lb">I’d like to talk about</span><select id="topic"><option>A recovery room with profit share</option><option>Buying equipment at wholesale</option><option>Recovery kits for my hotel</option><option>Take-home kits for my gym</option><option>I’m not sure yet</option></select></label>
+<button class="btn w">Book a Call</button>
+<div id="done" class="w" hidden role="status"><b>One last step: send the email we’ve written for you.</b><span>If your email app didn’t open, copy this and send it to rekovarecovery@gmail.com. We’ll reply to confirm the time.</span><pre id="msg"></pre><button type="button" class="btn" id="copy">Copy email</button></div>
+</form></div></section>
+</main>
+<footer><div class="in"><div class="r"><a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>REKOVA</a><a href="#rooms">Recovery rooms</a><a href="#kit">The kit</a><a href="#hotels">Hotels</a><a href="#gyms">Gyms</a><a href="#app">The app</a></div>
+<p>Heat, cold, compression and massage aren’t right for everyone. If you’re pregnant, have a heart or circulation condition, or have a medical device, talk to your doctor first.</p><p>© 2026 Rekova Recovery, LLC</p></div></footer>
 
-    <script src="script.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const S=window.claude?.hot?.data||{};
+/* temperature: one number drives the page's light */
+let t=.92,goal=.92,touched=false,inHero=true;const t0=performance.now();
+const temp=$('temp');
+const paint=()=>{root.style.setProperty('--t',t.toFixed(3));if(inHero){const d=Math.round(50+t*125);$('deg').textContent=d+'°';if(!touched)temp.value=d;$('word').textContent=d>140?'Infrared sauna':d>95?'Warming up':d>64?'Cooling down':'Cold plunge'}};
+temp.oninput=()=>{touched=true;goal=(temp.value-50)/125;if(still){t=goal;paint();draw(0)}};
+const marks=all('[data-t]');
+const where=()=>{const m=innerHeight*.5;let s=marks[0];for(const e of marks)if(e.getBoundingClientRect().top<m)s=e;inHero=s.id==='home';if(!inHero)goal=+s.dataset.t;else if(touched)goal=(temp.value-50)/125;$('hd').classList.toggle('on',scrollY>60);kit();if(still){t=goal;paint()}};
+/* kit: scroll unpacks the bag */
+const sts=all('.st'),pics=all('.sun .d img');let ks=-1;
+function kit(){const r=$('kit').getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,.999),k=Math.floor(p*4);if(k===ks)return;ks=k;sts.forEach((e,i)=>e.classList.toggle('o',i===k));pics.forEach((e,i)=>e.classList.toggle('o',i===k-1));$('sun').classList.toggle('open',k>0)}
+addEventListener('scroll',where,{passive:true});
+/* hero room: heat and cold rendered on the photo */
+let draw=()=>{};
+const room=document.querySelector('.hero>img');
+const boot=()=>{try{
+const c=$('gl'),g=c.getContext('webgl',{alpha:false,antialias:false});if(!g)return c.remove();
+const V='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0,1);}';
+const F=`precision highp float;varying vec2 v;uniform sampler2D s;uniform vec2 r,m;uniform float t,z;
+float h(vec2 p){p=fract(p*vec2(123.3,456.2));p+=dot(p,p+45.3);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,o=0.;for(int i=0;i<4;i++){o+=a*n(p);p=p*2.03+7.;a*=.5;}return o;}
+float sg(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}
+void main(){float ia=1320./1480.,sa=r.x/r.y;vec2 u=vec2(v.x,1.-v.y);vec2 k=sa>ia?vec2(1.,ia/sa):vec2(sa/ia,1.);float fy=sa>1.?.63:.5;
+u=(u-.5)*k+vec2(sa>ia?.5:.62,mix(.5,fy,1.));u.x=clamp(u.x,0.,1.);
+float cold=1.-t;vec2 q=u*vec2(1.,1.12);
+float sau=smoothstep(.3,.42,u.x)*smoothstep(.2,.32,u.y)*(1.-smoothstep(.7,.82,u.y));
+float hz=(n(vec2(u.x*40.,u.y*26.+z*1.7))-.5);u.x+=hz*.0022*t*sau;u.y+=hz*.0014*t*sau;
+float fl=smoothstep(.68,.8,u.y)*cold;u+=vec2(sin(u.y*90.+z*1.6),cos(u.x*70.+z*1.2))*.0014*fl;
+vec3 c=texture2D(s,u).rgb;float w=smoothstep(.03,.22,c.r-c.b),b=smoothstep(.04,.3,c.b-c.r);
+c*=mix(1.,mix(.42,1.15,t),w);c*=mix(vec3(1.),mix(vec3(.5,.6,1.9),vec3(.3),t),b);
+c*=mix(vec3(.95,1.15,1.5),vec3(1.12,.9,.78),t);
+float gw=exp(-3.2*length((q-vec2(.72,.52))*vec2(1.,1.3)));c+=vec3(.62,.17,.03)*gw*t*t*.5;
+float d=min(sg(q,vec2(.25,1.13),vec2(.61,.91)),sg(q,vec2(-.05,.95),vec2(.08,.9)));
+float ca=pow(1.-abs(sin(fb(q*9.+z*.18)*11.+z*.7)),3.);
+c+=vec3(.03,.2,.95)*(exp(-14.*d)*1.05+exp(-4.5*d)*.42)*cold+vec3(.12,.42,1.)*ca*exp(-6.*d)*.55*cold;
+float st=fb(vec2(q.x*4.,q.y*3.+z*.22)+fb(q*3.+z*.09));c+=vec3(1.,.62,.4)*smoothstep(.48,.95,st)*.36*t*smoothstep(.95,.25,q.y);
+vec2 e=abs(v-.5)*2.;float ed=max(e.x,e.y);float fr=smoothstep(.62,1.05,ed+fb(v*vec2(sa,1.)*13.)*.34-.13);c=mix(c,vec3(.62,.82,1.),fr*.34*cold*cold);
+float mm=length((v-m)*vec2(sa,1.));c+=c*exp(-5.*mm)*.9+mix(vec3(.02,.05,.09),vec3(.09,.035,.01),t)*exp(-4.*mm);
+c+=(h(v*r+z)-.5)*.022;gl_FragColor=vec4(c,1.);}`;
+const P=g.createProgram();for(const[k,x]of[[g.VERTEX_SHADER,V],[g.FRAGMENT_SHADER,F]]){const o=g.createShader(k);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);g.attachShader(P,o)}
+g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');const A=g.getAttribLocation(P,'a');g.enableVertexAttribArray(A);g.vertexAttribPointer(A,2,g.FLOAT,false,0,0);
+g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,room);for(const[k,x]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,x);
+const U=n=>g.getUniformLocation(P,n),ur=U('r'),um=U('m'),ut=U('t'),uz=U('z');let mx=.7,my=.5,tx=.7,ty=.5;
+document.querySelector('.hero').addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;ty=1-(e.clientY-b.top)/b.height});
+const size=()=>{const q=Math.min(devicePixelRatio||1,1.5);c.width=c.clientWidth*q;c.height=c.clientHeight*q;g.viewport(0,0,c.width,c.height);draw(0)};
+draw=z=>{mx+=(tx-mx)*.06;my+=(ty-my)*.06;g.uniform2f(ur,c.width,c.height);g.uniform2f(um,mx,my);g.uniform1f(ut,t);g.uniform1f(uz,z);g.drawArrays(g.TRIANGLES,0,3)};
+size();addEventListener('resize',size);
+}catch(e){console.warn(e);$('gl')?.remove();draw=()=>{}}};
+room.complete&&room.naturalWidth?boot():room.addEventListener('load',boot);
+/* until someone touches the dial, the room drifts from hot to cold and back */
+const loop=now=>{const s=(now-t0)/1000;if(inHero&&!touched)goal=.5+.46*Math.cos(Math.max(0,s-2)*.42);if(Math.abs(goal-t)>.001){t+=(goal-t)*(touched&&inHero?.09:.04);paint()}if(scrollY<innerHeight)draw(s%600);requestAnimationFrame(loop)};
+paint();if(!still)requestAnimationFrame(loop);
+/* doors */
+const doors=all('.door');doors.forEach(d=>{const o=()=>doors.forEach(e=>e.classList.toggle('o',e===d));d.onpointerenter=e=>e.pointerType==='mouse'&&o();d.onfocus=o});
+/* name on the wall */
+const L=[['Warm white','#ffb066'],['Red','#ff3a28'],['Blue','#3f8cff'],['Gold','#ffd24a']];let light=S.light||0;
+$('sw').insertAdjacentHTML('beforeend',L.map(([n,c],i)=>`<button type="button" aria-label="${n}" data-k="${i}" style="--c:${c}"><i></i></button>`).join(''));
+const lit=i=>{light=i;$('wall').style.setProperty('--c',L[i][1]);all('#sw button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+$('sw').onclick=e=>{const b=e.target.closest('button');if(b)lit(+b.dataset.k)};
+const Q=[[600,267],[1165,198],[1165,281],[600,331]];/* sign corners in room.jpg pixels */
+const hang=()=>{const im=document.querySelector('.wall img'),k=im.offsetWidth/1320,o=[im.offsetLeft,im.offsetTop],[a,b,c,d]=Q.map(p=>[p[0]*k+o[0],p[1]*k+o[1]]),w=900,h=110;
+const dx1=b[0]-c[0],dy1=b[1]-c[1],dx2=d[0]-c[0],dy2=d[1]-c[1],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],D=dx1*dy2-dx2*dy1,G=(sx*dy2-dx2*sy)/D,H=(dx1*sy-sx*dy1)/D;
+$('sg').style.transform=`matrix3d(${[(b[0]-a[0]+G*b[0])/w,(b[1]-a[1]+G*b[1])/w,0,G/w,(d[0]-a[0]+H*d[0])/h,(d[1]-a[1]+H*d[1])/h,0,H/h,0,0,1,0,a[0],a[1],0,1].join()})`};
+let prev='';
+const name=()=>{const v=$('pname').value.trim(),g=$('sg');g.textContent=v||'Your name here';g.style.fontSize='96px';const w=g.scrollWidth;if(w>880)g.style.fontSize=96*880/w+'px';$('roof').textContent=v||'Your hotel';if(!$('place').value||$('place').value===prev)$('place').value=v;prev=v;mine()};
+$('pname').oninput=name;
+/* hotel windows */
+const N=35,order=[17,9,25,12,30,4,20,33,7,14,27,1,22,10,34,18,5,28,15,2,24,8,31,11,19,0,26,13,32,6,21,3,29,16,23];let on=new Set(S.on||order.slice(0,5));
+$('win').innerHTML=Array.from({length:N},(_,i)=>`<button type="button" tabindex="-1" aria-hidden="true" data-k="${i}"></button>`).join('');
+const win=()=>{[...$('win').children].forEach((b,i)=>b.classList.toggle('l',on.has(i)));$('tot').textContent='$'+(on.size*299).toLocaleString('en-US');$('kn').textContent=on.size+(on.size===1?' kit':' kits');mine()};
+let hot=!!S.hot;$('win').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;on.has(k)?on.size>1&&on.delete(k):on.add(k);hot=true;win()};
+$('more').onclick=()=>{const k=order.find(i=>!on.has(i));if(k!=null)on.add(k);hot=true;win()};$('less').onclick=()=>{if(on.size>1)on.delete([...on].pop());hot=true;win()};
+const mine=()=>{const a=[],v=$('pname').value.trim();if(v)a.push('A room signed “'+v+'” in '+L[light][0].toLowerCase()+' light');if(hot)a.push(on.size+(on.size===1?' hotel kit':' hotel kits')+' at $'+(on.size*299).toLocaleString('en-US')+' a month');$('mine').replaceChildren(...a.map(x=>{const l=document.createElement('li');l.textContent=x;return l}));return a};
+/* gym return */
+const pcs=['Normatec boots','Massage gun','ThermBack'],ops=['Returned','Damaged','Missing'],first=S.pc||[0,0,2];
+$('pcs').innerHTML=pcs.map((p,i)=>`<div class="pc" role="radiogroup" aria-label="${p}"><b><img src="${['t-boots','t-gun','t-wrap'][i]}.jpg" alt="">${p}</b><div class="seg">${ops.map((o,k)=>`<label><input type="radio" name="p${i}" value="${k}"${first[i]===k?' checked':''}><span>${o}</span></label>`).join('')}</div></div>`).join('');
+const states=()=>pcs.map((_,i)=>+document.querySelector(`[name=p${i}]:checked`).value);
+const ret=()=>{const s=states(),n=+$('nights').value,b=s.filter(Boolean).length;$('nv').textContent=n;
+$('rs').textContent=b?`${b*n} nightly ${b*n===1?'charge':'charges'}`:'All back, all clear';
+$('rd').textContent=b?`${b} ${b===1?'piece':'pieces'} × ${n} ${n===1?'night':'nights'}, charged to the member’s card on file.`:'The kit is ready for the next member. Nothing more to pay.'};
+$('led').addEventListener('input',ret);
+/* guided session */
+const R=[['A long flight',[['Normatec boots',20,'Legs up, boots on'],['ThermBack',15,'Settle in and sit tall'],['Massage gun',5,'Ease the calves']]],['A hard workout',[['Massage gun',8,'Start with the quads'],['Normatec boots',25,'Lie back and breathe'],['ThermBack',10,'Warm the lower back']]],['Eighteen holes',[['Sauna',12,'Take a seat, breathe slowly'],['Cold plunge',2,'Step in when you’re ready'],['Sauna',10,'Back to the warmth']]],['Back-to-back meetings',[['ThermBack',15,'Loosen the day’s sitting'],['Massage gun',6,'Work across the shoulders'],['Normatec boots',20,'Now put your feet up']]]];
+let ri=S.ri||0,si=0,left=0,run=0;
+$('ask').innerHTML=R.map((r,i)=>`<button type="button" data-k="${i}">${r[0]}</button>`).join('');
+const clock=()=>{const x=R[ri][1][si],T=x[1]*60;$('clk').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('arc').style.strokeDashoffset=100-100*left/T};
+const step=()=>{const x=R[ri][1];left=x[si][1]*60;$('pf').textContent='After '+R[ri][0].charAt(0).toLowerCase()+R[ri][0].slice(1);$('pt').textContent=x[si][2];$('pl').innerHTML=x.map((e,i)=>`<li class="${i===si?'o':''}"><span>${e[0]}</span><span>${e[1]} min</span></li>`).join('');clock()};
+const pick=i=>{ri=i;si=0;all('#ask button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));step()};
+$('ask').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.k)};
+$('nx').onclick=()=>{si=(si+1)%R[ri][1].length;step()};
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause':'Start'};
+setInterval(()=>{if(run){if(--left<=0){si=(si+1)%R[ri][1].length;step()}else clock()}},1000);
+/* call request */
+const ds=[];for(let d=new Date(),i=0;ds.length<5&&i<14;i++){d.setDate(d.getDate()+1);if(d.getDay()%6)ds.push(new Date(d))}
+const f=(d,o)=>d.toLocaleDateString('en-US',o);
+$('days').innerHTML=ds.map((d,i)=>`<label class="op"><input type="radio" name="day" value="${f(d,{weekday:'long',month:'long',day:'numeric'})}"${i?'':' checked'}><span>${f(d,{weekday:'short'})}<b>${d.getDate()}</b>${f(d,{month:'short'})}</span></label>`).join('');
+$('tm').innerHTML=['9 to 11 am','11 am to 2 pm','2 to 5 pm'].map((x,i)=>`<label class="op"><input type="radio" name="time" value="${x}"${i?'':' checked'}><span>${x}</span></label>`).join('');
+all('[data-i]').forEach(a=>a.addEventListener('click',()=>{$('topic').value=a.dataset.i}));
+const pickd=n=>document.querySelector(`[name=${n}]:checked`)?.value||'';
+$('form').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),m=mine();
+const b=['I’d like to book a call about: '+v('topic'),'','When: '+pickd('day')+', '+pickd('time')+' Eastern','Name: '+v('who'),'Phone: '+v('phone'),'Email: '+v('email'),'Property: '+v('place'),...(m.length?['','From the website:',...m]:[])].join('\n');
+$('msg').textContent=b;$('done').hidden=false;$('done').scrollIntoView({block:'nearest'});const a=document.createElement('a');a.href='mailto:rekovarecovery@gmail.com?subject='+encodeURIComponent('Book a call: '+v('place'))+'&body='+encodeURIComponent(b);a.click()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('msg'));$('copy').textContent='Selected, press copy'}};
+/* keep what a visitor typed if the page refreshes */
+const F=['pname','who','email','phone','place','topic','nights'];
+F.forEach(i=>{if(S[i]!=null)$(i).value=S[i]});
+for(const n of['day','time'])if(S[n]){const r=all(`[name=${n}]`).find(x=>x.value===S[n]);if(r)r.checked=true}
+prev=$('pname').value.trim();
+window.claude?.hot?.snapshot?.(()=>({...Object.fromEntries(F.map(i=>[i,$(i).value])),light,on:[...on],hot,pc:states(),ri,day:pickd('day'),time:pickd('time')}));
+lit(light);win();name();ret();pick(ri);hang();where();
+$('sw').addEventListener('click',mine);
+addEventListener('resize',()=>{hang();where()});document.querySelector('.wall img').addEventListener('load',hang);document.fonts?.ready.then(name);
+}
+</script>
 </body>
 </html>
