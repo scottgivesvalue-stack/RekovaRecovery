@@ -155,8 +155,26 @@ header .btn{min-height:46px;padding:0 22px;font-size:16px;white-space:nowrap}
 .sun.open .bag{transform:translateY(46%) scale(.42);}
 .dots{display:flex;gap:10px;margin-top:34px}.dots i{width:34px;height:3px;border-radius:3px;background:#fff4;transition:background .4s}.dots i.o{background:var(--glow)}
 @media(max-width:760px){.pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:34px;padding-top:70px}.sun{order:-1;width:min(74vw,42vh)}.st{align-self:start}.pin .in{padding-right:18px}}
+.swp{display:none}
+@media(max-width:760px),(pointer:coarse) and (max-width:1100px){#kit{height:auto;padding-block:80px}.pin{display:none}.swp{display:block}
+.swp .lead{margin-top:16px}
+.trk{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:34px clamp(18px,4vw,48px) 10px;scroll-padding-inline:clamp(18px,4vw,48px)}.trk::-webkit-scrollbar{display:none}
+.trk li{flex:0 0 min(82%,400px);scroll-snap-align:center;scroll-snap-stop:always}
+.trk .pic{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#ffc78e,#f2703a 45%,#b8321a)}
+.trk .pic img{width:100%;height:100%;object-fit:cover}.trk .pic.b{overflow:visible}.trk .pic.b img{object-fit:contain;filter:drop-shadow(0 24px 24px #0008)}
+.trk h3{font-size:34px;line-height:1.05;margin-top:26px}.trk p{color:var(--soft);margin-top:10px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:22px}.nav .dots{margin:0}
+.nav button{width:50px;height:50px;border-radius:50%;border:1px solid #fff8;background:none;font-size:22px;line-height:1;cursor:pointer;transition:opacity .3s}.nav button:disabled{opacity:.3}}
 </style>
-<section id="kit" data-t=".7"><div class="pin">
+<section id="kit" data-t=".7"><div class="swp"><div class="in"><h2>One bag, a whole evening of recovery.</h2><p class="lead">Three professional pieces and a guide on your phone. Swipe to see what’s inside.</p></div>
+<ul class="trk" id="trk" tabindex="0" aria-label="What’s in the bag">
+<li><div class="pic b"><img src="bag.webp" alt="Black leather Rekova Recovery Kit bag"></div><h3 class="s">The Rekova bag</h3><p>Three pieces, packed and ready to go.</p></li>
+<li><div class="pic"><img src="boots.jpg" alt="Guest resting on a hotel bed wearing Normatec compression boots" style="object-position:42% 50%"></div><h3 class="s">Normatec compression boots</h3><p>Lie back and zip in. Air pressure squeezes and releases along each leg while you do nothing at all.</p></li>
+<li><div class="pic"><img src="gun.jpg" alt="Person using a massage gun on their arm" style="object-position:60% 50%"></div><h3 class="s">Massage gun</h3><p>Percussion for shoulders, back, quads and calves. The app shows where to hold it and for how long.</p></li>
+<li><div class="pic"><img src="wrap.jpg" alt="ThermBack back wrap"></div><h3 class="s">ThermBack</h3><p>A wearable wrap with heat, light and vibration, made for the back that sat through the flight.</p></li>
+</ul>
+<div class="in nav"><button type="button" id="pv" aria-label="Previous piece" disabled>‹</button><div class="dots" id="sd"><i class="o"></i><i></i><i></i><i></i></div><button type="button" id="nxp" aria-label="Next piece">›</button></div></div>
+<div class="pin">
 <div class="in">
 <div class="st o"><h2>One bag, a whole evening of recovery.</h2><p class="lead">Three professional pieces and a guide on your phone. Keep scrolling to unpack it.</p><div class="dots"><i class="o"></i><i></i><i></i><i></i></div></div>
 <div class="st"><h2>Normatec compression boots</h2><p class="lead">Lie back and zip in. Air pressure squeezes and releases along each leg while you do nothing at all.</p><div class="dots"><i></i><i class="o"></i><i></i><i></i></div></div>
@@ -308,8 +326,14 @@ const marks=all('[data-t]');
 const where=()=>{const m=innerHeight*.5;let s=marks[0];for(const e of marks)if(e.getBoundingClientRect().top<m)s=e;inHero=s.id==='home';if(!inHero)goal=+s.dataset.t;else if(touched)goal=(temp.value-50)/125;$('hd').classList.toggle('on',scrollY>60);kit();if(still){t=goal;paint()}};
 /* kit: scroll unpacks the bag */
 const sts=all('.st'),pics=all('.sun .d img');let ks=-1;
-function kit(){const r=$('kit').getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,.999),k=Math.floor(p*4);if(k===ks)return;ks=k;sts.forEach((e,i)=>e.classList.toggle('o',i===k));pics.forEach((e,i)=>e.classList.toggle('o',i===k-1));$('sun').classList.toggle('open',k>0)}
+function kit(){if(!$('sun').offsetWidth)return;const r=$('kit').getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,.999),k=Math.floor(p*4);if(k===ks)return;ks=k;sts.forEach((e,i)=>e.classList.toggle('o',i===k));pics.forEach((e,i)=>e.classList.toggle('o',i===k-1));$('sun').classList.toggle('open',k>0)}
 addEventListener('scroll',where,{passive:true});
+/* phones: swipe the kit sideways, so the page keeps scrolling */
+{const T=$('trk'),L=[...T.children],at=()=>{const m=T.scrollLeft+T.clientWidth/2;let k=0;L.forEach((e,i)=>{if(Math.abs(e.offsetLeft-T.offsetLeft+e.offsetWidth/2-m)<Math.abs(L[k].offsetLeft-T.offsetLeft+L[k].offsetWidth/2-m))k=i});return k},
+show=()=>{const k=at();[...$('sd').children].forEach((d,i)=>d.classList.toggle('o',i===k));$('pv').disabled=k===0;$('nxp').disabled=k===L.length-1},
+to=k=>{const e=L[cl(k,0,L.length-1)];T.scrollTo({left:e.offsetLeft-T.offsetLeft+e.offsetWidth/2-T.clientWidth/2,behavior:still?'auto':'smooth'})};
+T.addEventListener('scroll',show,{passive:true});$('pv').onclick=()=>to(at()-1);$('nxp').onclick=()=>to(at()+1);T.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();to(at()+d)}}}
+
 /* hero room: heat and cold rendered on the photo */
 let draw=()=>{};
 const room=document.querySelector('.hero>img');
